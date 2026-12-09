@@ -1,0 +1,22 @@
+mixin profile-tab-navigation(tag)
+  .row
+    .col
+      a.pill.pill--xl.pill--btn.d-flex.align-items-center.justify-content-center(href=`/players/${tag}`, class=activePage == 'profile' ? 'active' : '')
+        - var trophyIcon = '/img/clash-royale/ui-icons/trophies'
+        img.icon.icon--45.mr-0.mr-lg-3(src=`${trophyIcon}-medium.png`, srcset=`${trophyIcon}-large.png 2x`, alt='Clash Royale trophy icon')
+        .h4.d-none.d-lg-block Statistics
+    .col
+      a.pill.pill--xl.pill--btn.d-flex.align-items-center.justify-content-center(href=`/players/${tag}/battles`, class=activePage == 'battles' ? 'active' : '')
+        - var battleIcon = '/img/clash-royale/ui-icons/battle-ladder'
+        img.icon.icon--45.mr-0.mr-lg-3(src=`${battleIcon}-medium.png`, srcset=`${battleIcon}-large.png 2x`, alt='Clash Royale battle icon')
+        .h4.d-none.d-lg-block Battles
+    .col
+      a.pill.pill--xl.pill--btn.d-flex.align-items-center.justify-content-center(href=`/players/${tag}/cards`, class=activePage == 'cards' ? 'active' : '')
+        - var cardsIcon = '/img/clash-royale/ui-icons/cards'
+        img.icon.icon--45.mr-0.mr-lg-3(src=`${cardsIcon}-medium.png`, srcset=`${cardsIcon}-large.png 2x`, alt='Clash Royale cards icon')
+        .h4.d-none.d-lg-block Cards
+    .col
+      a.pill.pill--xl.pill--btn.d-flex.align-items-center.justify-content-center(href=`/players/${tag}/decks`, class=activePage == 'decks' ? 'active' : '')
+        - var bookIcon = '/img/clash-royale/ui-icons/book'
+        img.icon.icon--45.mr-0.mr-lg-3(src=`${bookIcon}-medium.png`, srcset=`${bookIcon}-large.png 2x`, alt='Clash Royale player decks icon')
+        .h4.d-none.d-lg-block Decks

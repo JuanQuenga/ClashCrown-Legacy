@@ -1,0 +1,72 @@
+extends ../common/layout
+
+block content
+  body.profile-stats
+    +header-inner()
+    include ../../dist/wwwroot/svg/shapes.svg
+
+    // HERO SECTION
+    -var activePage = 'cards'
+    include player-header
+
+    // FILTERS
+    .container
+      .row.align-items-center.dashed.pt-5.pb-4.pb-sm-5
+        .col-7.col-sm-4.pr-0
+          span.api-response
+        .col-5.col-sm-8.d-flex.align-items-center.justify-content-end
+          include profile-refresh-button
+        .col-12.d-block.d-sm-none.text-center.pt-4
+          span.label-update updated #{refreshedAgo}
+
+    //- Cards
+    .container
+      //- Found Cards
+      .row.pt-5
+        .col-12.text-center
+          h2 Found cards (#{playerCards.length} / 83)
+      .row.pb-5.pl-xl-3
+        .col-12.d-flex.flex-wrap.align-items-end.justify-content-center.justify-content-xl-start
+          each card in playerCards
+            //- Calculate cardMeterPercentage
+            -var cardMeterPercentage = card.count / card.cardUpgradeCount
+            if (cardMeterPercentage > 1)
+              -cardMeterPercentage = 1
+            -cardMeterPercentage = cardMeterPercentage * 100;
+
+            //- Get right classname for upgradeable, maxed out or missing cards.
+            -var className = ''
+            if (card.count >= card.cardUpgradeCount)
+              -className = 'upgrade'
+            if (card.isMaxed)
+              -className = 'full'
+
+            a(href=`/cards/${card.slug.en}`).profile-card(class=className)
+              .profile-card__icon(title=`${card.name.en} card wiki`)
+                - var cardBase = `/img/clash-royale/cards/${card.slug.en}`
+                img.icon(src=`${cardBase}-medium.png`, srcset=`${cardBase}-large.png 2x`, alt=`${card.name.en} card`)
+                span.profile-card__level Lvl #{card.level}
+              .profile-card__meter-holder
+                .profile-card__meter(style=`width: ${cardMeterPercentage}%`)
+                span #{card.count}/#{card.cardUpgradeCount}
+
+      //- To be found cards
+      .row.pt-5
+        .col-12.text-center
+          h2 Cards to be found
+      .row.pb-5.pl-xl-3
+        .col-12.d-flex.flex-wrap.align-items-end.justify-content-center.justify-content-xl-start
+          if(toBeFoundCards.length > 0)
+            each card in toBeFoundCards
+              .profile-card.not-found
+                a.profile-card__icon(href=`/cards/${card.slug.en}`, title=`${card.name.en} card wiki`)
+                  - var cardBase = `/img/clash-royale/cards/${card.slug.en}`
+                  img.icon(src=`${cardBase}-medium.png`, srcset=`${cardBase}-large.png 2x`, alt=`${card.name.en} card`)
+          else
+            h4 All cards have been found
+
+
+    footer.footer.pt-lg-5.mt-lg-5
+      +footer()
+
+    +scripts()

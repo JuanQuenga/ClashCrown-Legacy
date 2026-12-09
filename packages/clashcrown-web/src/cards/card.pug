@@ -1,0 +1,173 @@
+extends ../common/layout
+
+block content
+  -var activePage = 'card'
+  body.profile-stats
+    +header-inner()
+    include ../../dist/wwwroot/svg/shapes.svg
+
+    //- HERO SECTION
+    .container
+      .row.justify-content-center
+        .col-12.text-center.mb-5
+          .mb-3
+            img(src=cardDetails.iconUrls.medium, srcset=`${cardDetails.iconUrls.large} 2x, ${cardDetails.iconUrls.large} 4x`, alt=cardDetails.name.en).card-page-icon
+          .mb-2.text-center
+            .h1.d-inline-block
+              | #{cardDetails.name.en}
+          .p.label-accent-light.mb-3 #{cardDetails.description.en}
+          .mb-1
+              a.h5.player-clan.ml-3(href='/cards') View All Cards
+              svg.icon.icon--arrow-right.ml-0.ml-sm-2
+                use(xlink:href='#shape-arrow')
+      .row
+        .col-4.d-flex
+          .pill.pill--clan.d-flex.flex-column.flex-xl-row.align-items-center.justify-content-start
+            img.icon.icon--45.mr-xl-4(src=`/img/clash-royale/ui-icons/elixir.png`, alt='Elixir')
+            //- .h5.mr-xl-2.mt-2.mt-xl-0 #{cardDetails.elixir} Elixir
+            .mt-2.mt-xl-0.label.text-center.text-xl-left #{cardDetails.elixir} Elixir
+        .col-4.d-flex
+          .pill.pill--clan.d-flex.flex-column.flex-xl-row.align-items-center.justify-content-start
+            img.icon.icon--45.mr-xl-4(src=`/img/clash-royale/rarities/${cardDetails.rarity}.png`, alt=cardDetails.rarity)
+            //- .h5.mr-xl-2.mt-2.mt-xl-0 #{cardDetails.rarity} Card
+            .mt-2.mt-xl-0.label.text-center.text-xl-left #{cardDetails.rarity} Card
+        .col-4.d-flex
+          .pill.pill--clan.d-flex.flex-column.flex-xl-row.align-items-center.justify-content-start
+            img.icon.icon--45.mr-xl-4(src=arenaDetails.iconUrls.small, alt=arenaDetails.name.en)
+            //- .h5.mr-xl-2.mt-2.mt-xl-0 #{arenaDetails.name.en}
+            .mt-2.mt-xl-0.label.text-center.text-xl-left #{arenaDetails.name.en}
+
+    
+    //- BEST DECKS
+    .container
+      //- BEST LADDER DECK
+      .row.pt-5.pb-2.mb-4.dashed
+        .col-12
+          h2
+            | Best Deck For Ladder
+      if(bestLadderDeck != null)
+        .row.align-items-center.battle-log.dashed(data-popularity=bestLadderDeck.totalGames, data-winrate=bestLadderDeck.winRatio, data-threecrownrate=bestLadderDeck.threeCrownRatio)
+          //- CARD IMAGES
+          .col-12.col-lg-9.order-1.mb-2.mb-lg-0.cards
+            each card, index in bestLadderDeck.cardDetails
+              a(href=`/cards/${card.slug.en}`)
+                - var cardBase = `/img/clash-royale/cards/${card.slug.en}`
+                img.icon.icon--deckcard.mr-2(src=`${cardBase}-medium.png`, srcset=`${cardBase}-large.png 2x, ${cardBase}-large.png 4x`, alt=card.name.en)
+          //- PILLS
+          .col-12.col-lg-3.d-flex.flex-lg-column.order-2.pl-xl-0
+            //- ELIXIR COST
+            .col-6.col-lg-12
+              .pill.pill--l.d-flex.align-items-center.justify-content-center.mb-1
+                img.icon.icon--25.mr-3(src='/img/icons/elixir.png', alt='Elixir cost')
+                .h4
+                  | #{bestLadderDeck.averageElixir} elixir
+                  span.d-block.h6.label-accent-light average cost
+            //- COPY DECK BUTTON
+            .col-6.col-lg-12
+              a.pill.pill--l.pill--btn.d-flex.align-items-center.justify-content-center(href=bestLadderDeck.deckLink)
+                img.icon.icon--25.mr-3(src='/img/icons/copy.png', alt='Copy Deck')
+                .h4 Copy Deck
+          //- DECK STATS
+          .col-12.order-4.mt-4
+            .row.align-items-center.justify-content-center.m-0
+              .col-12.d-flex.flex-wrap.justify-content-around.pl-0.pr-0.pb-0.pb-lg-4
+                .d-flex.flex-column.align-items-center.ml-3.mr-3.mb-5.mb-lg-0
+                  .h2 #{bestLadderDeck.wins}
+                  .h5.label-accent-light deck wins
+
+                .d-none.d-lg-flex
+                .d-flex.flex-column.align-items-center.ml-4.mr-4.mb-5.mb-lg-0
+                  .h2 #{bestLadderDeck.losses}
+                  .h5.label-accent-light deck losses
+
+                .d-none.d-lg-flex
+                |
+                .d-flex.flex-column.align-items-center.ml-4.mr-4.mb-5.mb-lg-0
+                  .h2 #{bestLadderDeck.draws}
+                  .h5.label-accent-light deck draws
+
+                .d-none.d-lg-flex
+                .d-flex.flex-column.align-items-center.ml-4.mr-4.mb-5.mb-lg-0
+                  .h2 #{bestLadderDeck.winRatio}%
+                  .h5.label-accent-light deck winrate
+
+                .d-none.d-lg-flex
+                .d-flex.flex-column.align-items-center.ml-4.mr-4.mb-5.mb-lg-0
+                  .h2 #{bestLadderDeck.threeCrownRatio}%
+                  .h5.label-accent-light threecrown rate
+            .row
+              if (bestLadderDeck.startDate != null && bestLadderDeck.endDate != null)
+                .col-12.text-right.mb-4
+                  span.new-label-update.label-accent-light Recorded between #{bestLadderDeck.startDate} and #{bestLadderDeck.endDate}
+      else
+        .row.align-items-center.pt-5
+          .col-12.text-center.mb-4 We haven't collected enough deck statistics for this combination yet.
+      //- BEST CHALLENGE DECK
+      .row.pt-5.pb-2.mb-4.dashed
+        .col-12
+          h2
+            | Best Deck For Challenges
+      if(bestChallengeDeck != null)
+        .row.align-items-center.battle-log.dashed(data-popularity=bestChallengeDeck.totalGames, data-winrate=bestChallengeDeck.winRatio, data-threecrownrate=bestChallengeDeck.threeCrownRatio)
+          //- CARD IMAGES
+          .col-12.col-lg-9.order-1.mb-2.mb-lg-0.cards
+            each card, index in bestChallengeDeck.cardDetails
+              a(href=`/cards/${card.slug.en}`)
+                - var cardBase = `/img/clash-royale/cards/${card.slug.en}`
+                img.icon.icon--deckcard.mr-2(src=`${cardBase}-medium.png`, srcset=`${cardBase}-large.png 2x, ${cardBase}-large.png 4x`, alt=card.name.en)
+          //- PILLS
+          .col-12.col-lg-3.d-flex.flex-lg-column.order-2.pl-xl-0
+            //- ELIXIR COST
+            .col-6.col-lg-12
+              .pill.pill--l.d-flex.align-items-center.justify-content-center.mb-1
+                img.icon.icon--25.mr-3(src='/img/icons/elixir.png', alt='Elixir cost')
+                .h4
+                  | #{bestChallengeDeck.averageElixir} elixir
+                  span.d-block.h6.label-accent-light average cost
+            //- COPY DECK BUTTON
+            .col-6.col-lg-12
+              a.pill.pill--l.pill--btn.d-flex.align-items-center.justify-content-center(href=bestChallengeDeck.deckLink)
+                img.icon.icon--25.mr-3(src='/img/icons/copy.png', alt='Copy Deck')
+                .h4 Copy Deck
+          //- DECK STATS
+          .col-12.order-4.mt-4
+            .row.align-items-center.justify-content-center.m-0
+              .col-12.d-flex.flex-wrap.justify-content-around.pl-0.pr-0.pb-0.pb-lg-4
+                .d-flex.flex-column.align-items-center.ml-3.mr-3.mb-5.mb-lg-0
+                  .h2 #{bestChallengeDeck.wins}
+                  .h5.label-accent-light deck wins
+
+                .d-none.d-lg-flex
+                .d-flex.flex-column.align-items-center.ml-4.mr-4.mb-5.mb-lg-0
+                  .h2 #{bestChallengeDeck.losses}
+                  .h5.label-accent-light deck losses
+
+                .d-none.d-lg-flex
+                |
+                .d-flex.flex-column.align-items-center.ml-4.mr-4.mb-5.mb-lg-0
+                  .h2 #{bestChallengeDeck.draws}
+                  .h5.label-accent-light deck draws
+
+                .d-none.d-lg-flex
+                .d-flex.flex-column.align-items-center.ml-4.mr-4.mb-5.mb-lg-0
+                  .h2 #{bestChallengeDeck.winRatio}%
+                  .h5.label-accent-light deck winrate
+
+                .d-none.d-lg-flex
+                .d-flex.flex-column.align-items-center.ml-4.mr-4.mb-5.mb-lg-0
+                  .h2 #{bestChallengeDeck.threeCrownRatio}%
+                  .h5.label-accent-light threecrown rate
+            .row
+              if (bestChallengeDeck.startDate != null && bestChallengeDeck.endDate != null)
+                .col-12.text-right.mb-4
+                  span.new-label-update.label-accent-light Recorded between #{bestChallengeDeck.startDate} and #{bestChallengeDeck.endDate}
+      else
+        .row.align-items-center.pt-5
+          .col-12.text-center.mb-4 We haven't collected enough deck statistics for this combination yet.
+
+
+    // FOOTER
+    footer.footer.pt-lg-5.mt-lg-5
+      +footer()
+
+    +scripts()

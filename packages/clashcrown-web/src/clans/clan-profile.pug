@@ -1,0 +1,132 @@
+extends ../common/layout
+
+block content
+  body.profile-stats
+    +header-inner()
+    include ../../dist/wwwroot/svg/shapes.svg
+
+    //- HERO SECTION
+    .container
+      .row.justify-content-center
+        .col-12.text-center.mb-5
+          .mb-3
+            img.icon.icon--60(src=`/img/clash-royale/badges/${profile.badgeId}.png`, alt='')
+          .mb-2.text-center
+            .h1.d-inline-block
+              | #{clanName}
+              if (location.isCountry)
+                span.player-label
+                  img.icon.icon--40.mb-1(src=`/flags/4x3/${location.countryCode.toLowerCase()}.svg`, alt=location.name)
+              else
+                span.player-label #{location.countryName}
+          .d-flex.justify-content-center.mb-2
+            .h5.mr-4 ##{profile.tag}
+            .h5 TYPE: INVITE ONLY
+          .p.label-accent-light.mb-3 #{profile.description}
+          .d-flex.justify-content-center.mb-2
+            button.pill.pill--m.pill--btn.d-flex.align-items-center.refresh-profile(data-tag=profile.tag, data-route='clans')
+              img.icon.icon--refresh.refresh-active.mr-3.d-none(src='/img/rolling.svg')
+              svg.icon.icon--refresh.refresh-waiting.mr-3
+                use(xlink:href='#shape-refresh')
+              span Refresh
+          .d-flex.justify-content-center.mb-2
+            span.label-update updated #{refreshedAgo}
+          .d-flex.justify-content-center
+            span.api-response
+      .row
+        .col-4.d-flex
+          .pill.pill--clan.d-flex.flex-column.flex-xl-row.align-items-center.justify-content-start
+            img.icon.icon--45.mr-xl-4(src='/img/icons/trophies.png', alt='')
+            .h5.mr-xl-2.mt-2.mt-xl-0 #{profile.clanScore}
+            .mt-2.mt-xl-0.label.text-center.text-xl-left clan score
+        .col-4.d-flex
+          .pill.pill--clan.d-flex.flex-column.flex-xl-row.align-items-center.justify-content-start
+            img.icon.icon--45.mr-xl-4(src='/img/icons/trophies.png', alt='')
+            .h5.mr-xl-2.mt-2.mt-xl-0 #{profile.requiredTrophies}
+            .mt-2.mt-xl-0.label.text-center.text-xl-left required trophies
+        .col-4.d-flex
+          .pill.pill--clan.d-flex.flex-column.flex-xl-row.align-items-center.justify-content-start
+            img.icon.icon--45.mr-xl-4(src='/img/icons/cards.png', alt='')
+            .h5.mr-xl-2.mt-2.mt-xl-0 #{profile.donationsPerWeek}
+            .mt-2.mt-xl-0.label.text-center.text-xl-left donation / week
+
+    //- TROPHY PROGRESSION
+    if (trophyProgress)
+      .container.pb-5
+        .row.pt-5.pb-5
+          .col-12.d-flex.align-items-center
+            h3.ml-4 Clan Score Progress
+        .row.pb-5
+          .col-12
+            .chart.chart-big.ct-chart.ct-major-twelfth(data-icon='/img/icons/trophies.png', data-labels=trophyProgress.labels, data-data=trophyProgress.data)
+
+    //- CLAN MEMBERS
+    .container
+      .row.dashed.pt-5.pb-4.pb-sm-5
+        .col-12.text-center
+          h4 Clan Members
+
+    .container
+      //- Table heads
+      .row.align-items-center.dashed.pt-4.pb-4.d-none.d-lg-flex.label-accent-light.h5
+        .col-1 Rank
+        .col-2 Name
+        .col-1.text-center Level
+        .col-1.text-center League
+        .col-2.text-center Trophies
+        .col-1 Crowns
+        .col-2 Donations
+        .col-2 Role
+
+      each member in profile.memberList
+        .row.align-items-center.dashed.table-row.pt-4.pb-4.label-accent-light.h4
+          //- Member rank
+          .col-auto.col-lg-1.order-1
+            div #{member.clanRank}
+
+          //- Member name
+          .col.col-lg-2.order-2
+            div
+              a(href=`/players/${member.tag}`) #{member.name}
+
+          //- Member level
+          .col-auto.col-lg-1.order-8.order-lg-3.text-right.text-lg-center.px-0
+            span.player-level.ml-auto.mr-auto.h5 #{member.expLevel}
+
+          //- Member League
+          .col-auto.col-lg-1.order-9.order-lg-4.text-right.text-lg-center
+            img.icon.icon--35(src=`/img/clash-royale/arenas/${member.arena.id}.png`, alt='Clash Royale League badge')
+
+          //- Member trophies
+          .col-auto.col-lg-2.order-3.order-lg-5
+            .d-flex.align-items-center.justify-content-end.justify-content-lg-center
+              img.icon.icon--30.mr-2.mr-lg-3(src='/img/icons/trophies.png', alt='Clash Royale trophy icon')
+              div #{member.trophies}
+
+          //- Member clan chest crowns
+          .col-auto.col-lg-1.order-7.order-lg-6
+            .d-flex.align-items-center.justify-content-start
+              img.icon.icon--30.mr-2.mr-lg-3(src='/img/clash-royale/ui-icons/crown-blue.png', alt='Clash Royale blue crown')
+              .p #{member.clanChestPoints}
+
+          //- Donated cards
+          .col.col-lg-2.order-7.order-lg-7
+            .d-flex.align-items-center.justify-content-start
+              img.icon.icon--30.mr-2.mr-lg-3(src='/img/icons/commoncard.png', alt='Common Card icon')
+              .p #{member.donations}
+
+          //- Clan role
+          .col-auto.col-lg-2.order-5.order-lg-8
+            .d-flex.align-items-center.justify-content-start
+              img.icon.icon--30.mr-2.mr-lg-3(src='/img/icons/spawnlevel.png', alt='Clash Royale clan role icon')
+              .p #{member.role}
+
+          //- Row break
+          .col-12.order-4.d-block.d-lg-none.mb-3
+
+
+    // FOOTER
+    footer.footer.pt-lg-5.mt-lg-5
+      +footer()
+
+    +scripts()

@@ -1,0 +1,173 @@
+extends ../common/layout
+
+block content
+  body.profile-stats
+    +header-inner()
+    include ../../dist/wwwroot/svg/shapes.svg
+
+    //- HERO SECTION
+    -var activePage = 'profile'
+    include player-header
+
+    //- FILTERS
+    .container
+      .row.align-items-center.pt-5.pb-2.pb-sm-5
+        .col-7.col-sm-4.pr-0
+          span.api-response
+        .col-5.col-sm-8.d-flex.align-items-center.justify-content-end
+          include profile-refresh-button
+        .col-12.d-block.d-sm-none.text-center.pt-4
+          span.label-update updated #{refreshedAgo}
+
+    //- Player cards
+    .container
+      .row.align-items-center.dashed.pb-4.pb-sm-5
+        .col-12.d-flex.flex-wrap.align-items-end.justify-content-center
+          each card in currentDeck
+            //- Calculate cardMeterPercentage
+            -var cardMeterPercentage = card.count / card.cardUpgradeCount
+            if (cardMeterPercentage > 1)
+              -cardMeterPercentage = 1
+            -cardMeterPercentage = cardMeterPercentage * 100;
+
+            //- Get right classname for upgradeable, maxed out or missing cards.
+            -var className = ''
+            if (card.count >= card.cardUpgradeCount)
+              -className = 'upgrade'
+            if (card.isMaxed)
+              -className = 'full'
+
+            a(href=`/cards/${card.slug.en}`).profile-card(class=className)
+                .profile-card__icon(title=`${card.name.en} card wiki`)
+                  - var cardBase = `/img/clash-royale/cards/${card.slug.en}`
+                  img.icon(src=`${cardBase}-medium.png`, srcset=`${cardBase}-large.png 2x`, alt=`${card.name.en} card`)
+                  span.profile-card__level Lvl #{card.level}
+                .profile-card__meter-holder
+                  .profile-card__meter(style=`width: ${cardMeterPercentage}%`)
+                  span #{card.count}/#{card.cardUpgradeCount}
+
+    //- PLAYER STATS
+    .container.pb-5
+      .row.dashed.dashed--middle
+        - var tophyIcon = '/img/clash-royale/ui-icons/trophies'
+        - var cardsIcon = '/img/clash-royale/ui-icons/cards'
+        - var tournamentIcon = '/img/clash-royale/ui-icons/ranklegendary'
+        - var legendaryRankIcon = '/img/clash-royale/ui-icons/trophies'
+        - var ladderBattleIcon = '/img/clash-royale/ui-icons/battle-ladder'
+        - var blueCrownIcon = '/img/clash-royale/ui-icons/crown-blue'
+        - var redCrownIcon = '/img/clash-royale/ui-icons/crown-red'
+        .col-6.col-lg-3.d-flex.align-items-center.pt-4.pb-4.pr-0
+          img.icon.icon--45.ml-3.ml-sm-5.ml-lg-4.ml-xl-5.mr-4(src=`${tophyIcon}-medium.png`, srcset=`${tophyIcon}-large.png 2x`, alt='Trophies')
+          .d-flex.flex-column
+            .h3 #{profile.bestTrophies}
+            .p Highest trophies
+        .col-6.col-lg-3.d-flex.align-items-center.pt-4.pb-4.pl-0.pr-lg-0
+          img.icon.icon--45.ml-3.ml-sm-5.ml-lg-4.ml-xl-5.mr-4(src=`${tophyIcon}-medium.png`, srcset=`${tophyIcon}-large.png 2x`, alt='Trophies')
+          .d-flex.flex-column
+            .h3 #{profile.trophies}
+            .p Last known trophies
+        .col-6.col-lg-3.d-flex.align-items-center.pt-4.pb-4.pr-0.pl-lg-0
+          img.icon.icon--45.ml-3.ml-sm-5.ml-lg-4.ml-xl-5.mr-4(src=`${cardsIcon}-medium.png`, srcset=`${cardsIcon}-large.png 2x`, alt='Cards')
+          .d-flex.flex-column
+            .h3 #{profile.challengeCardsWon}
+            .p Challenge cards won
+        .col-6.col-lg-3.d-flex.align-items-center.pt-4.pb-4.pl-0
+          img.icon.icon--45.ml-3.ml-sm-5.ml-lg-4.ml-xl-5.mr-4(src=`${tournamentIcon}-medium.png`, srcset=`${tournamentIcon}-large.png 2x`, alt='Tournament')
+          .d-flex.flex-column
+            .h3 #{profile.tournamentCardsWon}
+            .p Tourney cards won
+      .row.dashed.dashed--middle
+        .col-6.col-lg-3.d-flex.align-items-center.pt-4.pb-4.pr-0
+          img.icon.icon--45.ml-3.ml-sm-5.ml-lg-4.ml-xl-5.mr-4(src=`${cardsIcon}-medium.png`, srcset=`${cardsIcon}-large.png 2x`, alt='Cards')
+          .d-flex.flex-column
+            .h3 #{profile.totalDonations}
+            .p Total donations
+        .col-6.col-lg-3.d-flex.align-items-center.pt-4.pb-4.pr-0
+          img.icon.icon--45.ml-3.ml-sm-5.ml-lg-4.ml-xl-5.mr-4(src=`${cardsIcon}-medium.png`, srcset=`${cardsIcon}-large.png 2x`, alt='Cards')
+          .d-flex.flex-column
+            .h3 #{profile.donationsReceived}
+            .p Donations received
+        .col-6.col-lg-3.d-flex.align-items-center.pt-4.pb-4.pl-0.pr-lg-0
+          img.icon.icon--45.ml-3.ml-sm-5.ml-lg-4.ml-xl-5.mr-4(src=`${legendaryRankIcon}-medium.png`, srcset=`${legendaryRankIcon}-large.png 2x`, alt='Legendary Rank')
+          .d-flex.flex-column
+            if (profile.leagueStatistics && profile.leagueStatistics.previousSeason && profile.leagueStatistics.previousSeason.rank)
+              .h3 #{profile.leagueStatistics.previousSeason.rank}
+            else
+              .h3 -None-
+            .p Prev seasons rank
+        .col-6.col-lg-3.d-flex.align-items-center.pt-4.pb-4.pr-0.pl-lg-0
+          img.icon.icon--45.ml-3.ml-sm-5.ml-lg-4.ml-xl-5.mr-4(src=`${legendaryRankIcon}-medium.png`, srcset=`${legendaryRankIcon}-large.png 2x`, alt='Legendary Rank')
+          .d-flex.flex-column
+            if (profile.leagueStatistics && profile.leagueStatistics.previousSeason)
+              .h3 #{profile.leagueStatistics.previousSeason.trophies}
+            else
+              .h3 -None-
+            .p Prev season trophies
+      .row.dashed.dashed--middle
+        .col-6.col-lg-3.d-flex.align-items-center.pt-4.pb-4.pr-0
+          img.icon.icon--45.ml-3.ml-sm-5.ml-lg-4.ml-xl-5.mr-4(src=`${ladderBattleIcon}-medium.png`, srcset=`${ladderBattleIcon}-large.png 2x`, alt='Ladder Battle')
+          .d-flex.flex-column
+            .h3 #{profile.wins}
+            .p Wins
+        .col-6.col-lg-3.d-flex.align-items-center.pt-4.pb-4.pl-0.pr-lg-0
+          img.icon.icon--45.ml-3.ml-sm-5.ml-lg-4.ml-xl-5.mr-4(src=`${ladderBattleIcon}-medium.png`, srcset=`${ladderBattleIcon}-large.png 2x`, alt='Ladder Battle')
+          .d-flex.flex-column
+            .h3 #{profile.losses}
+            .p Losses
+        .col-6.col-lg-3.d-flex.align-items-center.pt-4.pb-4.pr-0.pl-lg-0
+          img.icon.icon--45.ml-3.ml-sm-5.ml-lg-4.ml-xl-5.mr-4(src=`${blueCrownIcon}-medium.png`, srcset=`${blueCrownIcon}-large.png 2x`, alt='Blue Crown')
+          .d-flex.flex-column
+            .h3 #{profile.threeCrownWins}
+            .p 3 crown wins
+        .col-6.col-lg-3.d-flex.align-items-center.pt-4.pb-4.pl-0
+          img.icon.icon--45.ml-3.ml-sm-5.ml-lg-4.ml-xl-5.mr-4(src=`${redCrownIcon}-medium.png`, srcset=`${redCrownIcon}-large.png 2x`, alt='Red Crown')
+          .d-flex.flex-column
+            .h3 #{leagueName}
+            .p League
+
+
+    //- TROPHY PROGRESSION
+    if (trophyProgress)
+      .container.pb-5
+        .row.pt-5.pb-5
+          .col-12.text-center
+            h3 Progression
+        .row.pb-5
+          .col-12
+            .chart.chart-big.ct-chart.ct-major-twelfth(data-icon='/img/icons/trophies.png', data-labels=trophyProgress.labels, data-data=trophyProgress.data)
+
+
+
+    //- FOOTER
+    .footer-spacer
+    footer.footer.footer--chests.mt-5
+      .container.pb-5
+        .row
+          .col-12.text-center
+            h4.pt-4 Upcoming chests
+        .row.mb-5
+          if (regularChests != null && regularChests.length > 0)
+            .col-12.col-xl-8.d-flex.flex-wrap.flex-sm-nowrap.align-items-end.justify-content-center.justify-content-xl-start.pt-4.pb-2.pb-xl-4
+              each chest, index in regularChests
+                - var chestStatus = 'closed'
+                if index === 0
+                  - chestStatus = 'open'
+                else
+                  - chestStatus = 'closed'
+                .chest.mr-2
+                  - var chestBase = `/img/clash-royale/chests/${chest.slug.en}-${chestStatus}`
+                  img.icon.icon--60(src=`${chestBase}-small.png`, srcset=`${chestBase}-medium.png 2x, ${chestBase}-large.png 4x`, alt=chest.name.en)
+                  .text-center.my-2 +#{chest.index}
+
+            .col-12.col-xl-4.d-flex.align-items-end.justify-content-center.justify-content-xl-start.pt-2.pb-4.pl-0.pt-xl-4.pl-xl-4.special-chests
+              each chest in specialChests
+                .chest.mr-2
+                  - var chestBase = `/img/clash-royale/chests/${chest.slug.en}-closed`
+                  img.icon.icon--60(src=`${chestBase}-small.png`, srcset=`${chestBase}-medium.png 2x, ${chestBase}-large.png 4x`, alt=chest.name.en)
+                  .text-center.my-2 +#{chest.index}
+          else
+            .col-12.d-flex.flex-wrap.flex-sm-nowrap.align-items-end.justify-content-center.pt-4.pb-2
+              .no-upcoming-chests-hint.pb-4 Please click the refresh button to retrieve the upcoming chests.
+      +footer()
+    +scripts()
+    //- TODO: Need to add script to adjust the fixed chests at the bottom when an alert is shown/closed.

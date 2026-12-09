@@ -1,0 +1,30 @@
+mixin footer()
+  .container.pb-5
+    .row
+      .col-12.d-flex.flex-wrap.justify-content-around.justify-content-sm-center
+        a.social.social--facebook(href='https://www.facebook.com/ClashCrown/')
+          svg.icon.icon--facebook
+            use(xlink:href='#shape-facebook')
+          span Facebook
+        a.social.social--twitter(href='https://twitter.com/ClashCrown')
+          svg.icon.icon--twitter
+            use(xlink:href='#shape-twitter')
+          span Twitter
+        a.social.social--discord(href='https://discord.gg/YBAE3JX')
+          svg.icon.icon--discord
+            use(xlink:href='#shape-discord')
+          span Discord
+    .row.mt-4.mt-md-0
+      ul.navbar-nav.col-12.flex-row.flex-wrap.justify-content-center
+        li.nav-item
+          a.nav-link(href='/decks/challenge') Deck statistics
+        li.nav-item
+          a.nav-link(href='/leaderboards/players/global') Top Players
+        li.nav-item
+          a.nav-link(href='/leaderboards/clans/global') Top Clans
+    .row.justify-content-center
+      .col-12.col-md-8.text-center.pt-5.mt-1
+        p
+          | This content is not affiliated with, endorsed, sponsored, or specifically approved by Supercell and Supercell is not responsible for it. For more information see  &nbsp;
+          a(href='http://supercell.com/en/fan-content-policy/') Supercell's Fan Content Policy.
+        p.pt-2 © 2018 Clashcrown. All rights reserved.

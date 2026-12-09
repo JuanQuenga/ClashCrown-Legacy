@@ -1,0 +1,111 @@
+mixin 1vs1Log(log)
+  -var className = ''
+  if (log.teamCrowns > log.opponentCrowns)
+    -className = 'battle--won'
+  if (log.opponentCrowns > log.teamCrowns)
+    -className = 'battle--lost'
+  .row.align-items-center.dashed.battle.pt-5.pb-5(class=className, data-filterable='', data-battletype-filter=log.type)
+    //- Team side
+    each participant in log.teamEnriched
+      .col-4.col-xl-2.d-flex.justify-content-start.justify-content-xl-center.order-1.mt-5
+        .text-center
+          .mb-3
+            -var clanBadgeId = participant.clan ? participant.clan.badgeId : 0
+            - var badgeBase = `/img/clash-royale/badges/${clanBadgeId}`
+            img.icon.icon--35(src=`${badgeBase}-small.png`, srcset=`${badgeBase}-medium.png 2x, ${badgeBase}-large.png 4x`, alt='Clan Badge')
+          .mb-1
+            if (participant.clan)
+              a.ml-2.h6(href=`/clans/${participant.clan.tag}`) #{participant.clan.name}
+              svg.icon.icon--arrow-right.ml-0.ml-sm-1
+                use(xlink:href='#shape-arrow')
+            else
+              a.ml-2.h6 No clan
+          .mb-2
+            a.h4(href=`/players/${participant.tag}`) #{participant.name}
+          if (participant.startingTrophies)
+            .d-flex.align-items-center.justify-content-center
+              img.icon.icon--20.mr-2(src='/img/icons/trophies.png', alt='')
+              div
+                | #{participant.startingTrophies}
+                if (participant.trophyChange >= 0)
+                  span.label-increase  +#{participant.trophyChange}
+                else
+                  span.label-decrease  #{participant.trophyChange}
+
+      //- Participant's cards
+      .col-6.col-xl-3.order-4.order-xl-2.mt-5.p-0
+        .row.m-0
+          .col-12.d-flex.align-items-center.justify-content-xl-center.mb-3
+            each card, index in participant.cards
+              if (index < 4)
+                a(href=`/cards/${card.slug.en}`).profile-card__icon.mr-2
+                  - var cardBase = `/img/clash-royale/cards/${card.slug.en}`
+                  img.icon.icon--card(src=`${cardBase}-small.png`, srcset=`${cardBase}-medium.png 2x, ${cardBase}-large.png 4x`, alt=card.name.en)
+                  span.battle__level Lvl #{card.level}
+        .row.m-0
+          .col-12.d-flex.align-items-center.justify-content-xl-center.mb-3
+            each card, index in participant.cards
+              if (index > 3)
+                a(href=`/cards/${card.slug.en}`).profile-card__icon.mr-2
+                  - var cardBase = `/img/clash-royale/cards/${card.slug.en}`
+                  img.icon.icon--card(src=`${cardBase}-small.png`, srcset=`${cardBase}-medium.png 2x, ${cardBase}-large.png 4x`, alt=card.name.en)
+                  span.battle__level Lvl #{card.level}
+
+      //- Battle results
+      .col-4.col-xl-2.text-center.order-2.order-xl-3.mt-5.px-0
+        .result.text-center
+          span.d-block.h6 #{log.type}
+          span.d-block.h6 #{log.battleTimeFormatted}
+          .d-flex.align-items-center.justify-content-center.mt-4.mb-4.mt-xl-2.mb-xl-2
+            img.icon.icon--30.mr-2.mr-sm-4(src='/img/clash-royale/ui-icons/crown-blue.png', alt='')
+            .h1 #{log.teamCrowns} - #{log.opponentCrowns}
+            img.icon.icon--30.ml-2.ml-sm-4(src='/img/clash-royale/ui-icons/crown-red.png', alt='')
+          span.d-block.h6 #{log.battleTimeAgo}
+
+    //- Opponent side
+    each participant in log.opponentEnriched
+      //- Participant's cards
+      .col-6.col-xl-3.text-center.order-5.order-xl-4.mt-5.p-0
+        .row.m-0
+          .col-12.d-flex.align-items-center.justify-content-xl-center.mb-3
+            each card, index in participant.cards
+              if (index < 4)
+                a(href=`/cards/${card.slug.en}`).profile-card__icon.mr-2
+                  - var cardBase = `/img/clash-royale/cards/${card.slug.en}`
+                  img.icon.icon--card(src=`${cardBase}-small.png`, srcset=`${cardBase}-medium.png 2x, ${cardBase}-large.png 4x`, alt=card.name.en)
+                  span.battle__level Lvl #{card.level}
+        .row.m-0
+          .col-12.d-flex.align-items-center.justify-content-xl-center.mb-3
+            each card, index in participant.cards
+              if (index > 3)
+                a(href=`/cards/${card.slug.en}`).profile-card__icon.mr-2
+                  - var cardBase = `/img/clash-royale/cards/${card.slug.en}`
+                  img.icon.icon--card(src=`${cardBase}-small.png`, srcset=`${cardBase}-medium.png 2x, ${cardBase}-large.png 4x`, alt=card.name.en)
+                  span.battle__level Lvl #{card.level}
+
+      //- Profile overview
+      .col-4.col-xl-2.d-flex.justify-content-end.justify-content-xl-center.order-3.order-xl-5.mt-5
+        .text-center
+          .mb-3
+            -var clanBadgeId = participant.clan ? participant.clan.badgeId : 0
+            - var badgeBase = `/img/clash-royale/badges/${clanBadgeId}`
+            img.icon.icon--35(src=`${badgeBase}-small.png`, srcset=`${badgeBase}-medium.png 2x, ${badgeBase}-large.png 4x`, alt='Clan Badge')
+          .mb-1
+            if (participant.clan)
+              a.ml-2.h6(href=`/clans/${participant.clan.tag}`) #{participant.clan.name}
+              svg.icon.icon--arrow-right.ml-0.ml-sm-1
+                use(xlink:href='#shape-arrow')
+            else
+              a.ml-2.h6 No clan
+          .mb-2
+            a.h4(href=`/players/${participant.tag}`) #{participant.name}
+          if (participant.startingTrophies)
+            .d-flex.align-items-center.justify-content-center
+              img.icon.icon--20.mr-2(src='/img/icons/trophies.png', alt='')
+              div
+                | #{participant.startingTrophies}
+                if (participant.trophyChange >= 0)
+                  span.label-increase  +#{participant.trophyChange}
+                else
+                  span.label-decrease  #{participant.trophyChange}
+

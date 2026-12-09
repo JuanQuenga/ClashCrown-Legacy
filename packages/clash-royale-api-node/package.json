@@ -1,0 +1,76 @@
+{
+  "name": "clash-royale-api-node",
+  "version": "1.0.75",
+  "description": "A promise based library for requesting resource from Supercell's Clash Royale API",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "precommit": "npm run build",
+    "build": "tsc",
+    "lint": "tslint --project tsconfig.json --format stylish src/**/*.ts",
+    "test": "mocha -r ts-node/register src/**/*.spec.ts",
+    "test:arena-helper": "mocha -r ts-node/register src/**/arena-helper.spec.ts",
+    "test:badge-helper": "mocha -r ts-node/register src/**/badge-helper.spec.ts",
+    "test:card-helper": "mocha -r ts-node/register src/**/card-helper.spec.ts",
+    "test:hashtag-helper": "mocha -r ts-node/register src/**/hashtag-helper.spec.ts",
+    "test:locale-helper": "mocha -r ts-node/register src/**/locale-helper.spec.ts",
+    "test:rarity-helper": "mocha -r ts-node/register src/**/rarity-helper.spec.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/weeco/clash-royale-api-node.git"
+  },
+  "keywords": [
+    "clash",
+    "royale",
+    "api",
+    "wrapper",
+    "typescript"
+  ],
+  "author": "Weeco <weeco91@gmail.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/weeco/clash-royale-api-node/issues"
+  },
+  "homepage": "https://github.com/weeco/clash-royale-api-node#readme",
+  "dependencies": {
+    "bases": "^0.2.1",
+    "class-transformer": "^0.1.8",
+    "fs": "0.0.1-security",
+    "long": "^3.2.0",
+    "moment": "^2.20.1",
+    "reflect-metadata": "^0.1.10",
+    "request": "^2.83.0",
+    "request-promise-native": "^1.0.5",
+    "slug": "^0.9.1"
+  },
+  "devDependencies": {
+    "@types/bases": "^0.2.2",
+    "@types/chai": "^4.0.4",
+    "@types/chai-as-promised": "^7.1.0",
+    "@types/chai-json-schema": "^1.4.3",
+    "@types/dotenv": "^4.0.2",
+    "@types/joi": "^13.0.0",
+    "@types/long": "^3.0.32",
+    "@types/mocha": "^2.2.44",
+    "@types/moment": "^2.13.0",
+    "@types/node": "^8.5.1",
+    "@types/request": "^2.0.7",
+    "@types/request-promise-native": "^1.0.10",
+    "@types/slug": "^0.9.0",
+    "chai": "^4.1.2",
+    "chai-as-promised": "^7.1.1",
+    "chai-json-schema": "^1.5.0",
+    "dotenv": "^4.0.0",
+    "joi": "^13.0.1",
+    "mocha": "^4.0.1",
+    "tcs": "^10.0.0",
+    "ts-node": "^3.3.0",
+    "tslint": "^5.8.0",
+    "tslint-microsoft-contrib": "^5.0.1",
+    "typescript": "^2.6.1"
+  },
+  "engines": {
+    "node": ">=8.0.0"
+  }
+}

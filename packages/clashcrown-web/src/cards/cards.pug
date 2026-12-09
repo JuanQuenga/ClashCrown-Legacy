@@ -1,0 +1,34 @@
+extends ../common/layout
+
+block content
+  -var activePage = 'cards'
+  body.profile-stats
+    +header-inner()
+    include ../../dist/wwwroot/svg/shapes.svg
+
+    //- HEADER
+    .container
+      .row.justify-content-center
+        .col-12.text-center.mb-5
+          .mb-2.text-center
+            .h1.d-inline-block
+              | Pick A Card
+          .p.label-accent-light.mb-3
+            | View best challenge & ladder decks for each card.
+      //- FILTERS (TODO)
+
+    //- CARDS
+    .container.pt-0.pt-md-5
+      .row.pt-4.dashed
+        .col-12.text-center
+          for card in cards
+            a(href=`/cards/${card.slug.en}`)
+              - var cardBase = `/img/clash-royale/cards/${card.slug.en}`
+              img.mr-2(src=`${cardBase}-medium.png`, srcset=`${cardBase}-large.png 2x`, alt=card.name.en)
+
+
+    // FOOTER
+    footer.footer.pt-lg-5.mt-lg-5
+      +footer()
+
+    +scripts()

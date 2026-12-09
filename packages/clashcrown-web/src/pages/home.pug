@@ -1,0 +1,174 @@
+extends ../common/layout
+
+block content
+  body.home
+    +header()
+    include ../../dist/wwwroot/svg/shapes.svg
+
+    // HERO SECTION
+    .container
+      .row.justify-content-center
+        .col-12.col-sm-10.col-md-8.col-lg-6.col-xl-5.text-center.mb-5
+          h1 Track your Clash Royale Stats and Chests
+      .row.justify-content-center.pb-5
+        .col-12.col-lg-6.mb-4.pl-xl-5.pr-xl-5
+          +search-bar()
+        .col-12
+          ins.adsbygoogle(style='display:block', data-ad-client='ca-pub-2463498453018368', data-ad-slot='7969864603', data-ad-format='auto')
+      if (randomFacts != null && randomFacts.length > 0)
+        .row.mt-5.pt-2
+          .col-lg-4.d-flex.mb-5.pb-5
+            .hero-box
+              if (randomFacts[0] != null && randomFacts[0].title && randomFacts[0].message)
+                h3 #{randomFacts[0].title}
+                p #{randomFacts[0].message}
+              img.hero-hogrider(src='/img/hog-rider.png', alt='Hog Rider')
+          .col-lg-4.d-flex.mt-5.mt-lg-0.mb-5.pb-5
+            .hero-box
+              if (randomFacts[1] != null && randomFacts[1].title && randomFacts[1].message)
+                h3 #{randomFacts[1].title}
+                p #{randomFacts[1].message}
+              img.hero-bowler(src='/img/the-bowler.png', alt='The Bowler')
+          .col-lg-4.d-flex.mt-5.mt-lg-0.mb-5.pb-5
+            .hero-box
+              if (randomFacts[2] != null && randomFacts[2].title && randomFacts[2].message)
+                h3 #{randomFacts[2].title}
+                p #{randomFacts[2].message}
+              img.hero-prince(src='/img/prince.png', alt='Prince')
+
+
+    // DECK OF THE DAY
+    if (decksOfTheDay)
+      .container
+        .row.align-items-center.pb-3
+          .col-12.col-lg-6.offset-lg-3.text-center
+            h2 Deck of the day
+          .col-3.text-right.d-none.d-xl-block
+            a.pill.pill--s.pill--btn.text-center(href='/decks/challenge') See all decks
+        .row.m-0
+          .col-12.p-0.owl-carousel.owl-carousel-el
+            each deck in decksOfTheDay
+              .row.align-items-center
+                if (deck.dayFormatted != null)
+                  .col-12.d-flex.justify-content-center.order-1.mt-5
+                    h4 #{deck.dayFormatted}
+
+                .col-6.col-lg-3.d-flex.justify-content-start.mt-3.order-2.order-lg-1
+                  .pill.pill--l.d-flex.align-items-center.justify-content-start
+                    img.icon.icon--25.mr-3(src='/img/icons/elixir.png', alt='Elixir cost')
+                    .h4
+                      | #{deck.averageElixir} elixir
+                      span.d-block.h6.label-accent-light average cost
+                .col-12.col-lg-6.d-flex.justify-content-center.mt-3.mt-lg-3.order-1.order-lg-2.order-lg-2
+                  each card in deck.deck
+                    a(href=`/cards/${card.slug.en}`)
+                      - var cardBase = `/img/clash-royale/cards/${card.slug.en}`
+                      img.icon.icon--card.mr-2(src=`${cardBase}-small.png` srcset=`${cardBase}-medium.png 2x, ${cardBase}-large.png 4x`, alt=card.name.en)
+
+                .col-6.col-lg-3.d-flex.justify-content-end.mt-3.order-3.order-lg-3.order-lg-3
+                  a.pill.pill--l.pill--btn.d-flex.align-items-center.justify-content-start(href=deck.deckLink)
+                    img.icon.icon--25.mr-3(src='/img/icons/copy.png', alt='Copy Deck')
+                    .h4 Copy Deck
+                .col-12.order-4.mt-5
+                  .row.align-items-center.justify-content-center.m-0
+                    .col-12.col-sm-10.col-md-8.col-lg-6.col-xl-4.d-flex.justify-content-around.justify-content-sm-between.p-0
+                      .text-center
+                        .h4
+                          | #{deck.winRatio}%
+                          span.d-block.h6.label-accent-light win rate
+                      .text-center
+                        .h4
+                          | #{deck.gamesTracked}
+                          span.d-block.h6.label-accent-light games tracked
+                      .text-center
+                        .h4
+                          | #{deck.averageCrowns}
+                          span.d-block.h6.label-accent-light crowns per game
+
+
+    // BANNER
+    //.banner
+    .container
+      .row.align-items-center.justify-content-center
+        .col-12.text-center.owl-carousel.owl-carousel--banner.owl-carousel-el
+          .row.align-items-center.justify-content-center
+            .col-8.col-md-5.col-lg-4.col-xl-4.text-center
+              - var imageBase = '/img/clash-royale/renders/barbarian-barrel-3'
+              img(src=`${imageBase}-medium.png` srcset=`${imageBase}-large.png 2x, ${imageBase}-large.png 4x`, alt='Barbarian Barrel')
+            .col-12.col-md-6.col-lg-4.col-xl-3.text-center.text-md-left.mt-4.mt-md-0
+              h3 Barbarian Barrel Decks
+              p.mt-2.label-accent-light View the best challenge and ladder deck for the Barbarian Barrel!
+              a.pill.pill--s.pill--btn.text-center.mt-3(href='/cards/barbarian-barrel') View Decks
+
+    //- POPULAR CARDS
+    //-.container.mt-5.mb-md-5.pb-5
+      .row.align-items-center
+        .col-12.col-lg-6.offset-lg-3.text-center
+          h2 Popular Cards
+        .col-3.text-right.d-none.d-xl-block
+          a.pill.pill--s.pill--btn.text-center(href='popular-cards.php') See all cards
+      .row.m-0
+        .col-12.p-0.owl-carousel.owl-carousel-el
+          .row.align-items-start.align-items-lg-center.justify-content-between.pt-2
+            .col-4.col-lg-5.mt-4
+              .row.align-items-center.m-0
+                .col-12.col-xl-3.text-left.pl-4.pt-4
+                  .h6.mb-2.label-accent-light Winrate
+                  .h4.mb-2 43.21%
+                  .h5.label-decrease.d-flex.align-items-center
+                    svg.icon.icon--triangle.mr-2
+                      use(xlink:href='#shape-triangle')
+                    span 3.23%
+                .col-12.col-xl-9.mt-3.mt-xl-0
+                  .chart.chart-small.ct-chart.ct-octave(data-direction='decreasing', data-labels='Sep 19,Sep 20,Sep 21,Sep 22,Sep 23', data-data='22,3,13,21,2')
+            .col-4.col-lg-2.text-center.p-0.mt-4
+              div
+                img.icon.icon--card.large(src='/img/clash-royale/cards/three-musketeers.png', alt='')
+              .mt-2.mt-lg-4.pt-3 Three Musketeers
+            .col-4.col-lg-5.mt-4
+              .row.align-items-center.m-0
+                .col-12.col-xl-9.order-2.order-xl-1.mt-3.mt-xl-0
+                  .chart.chart-small.ct-chart.ct-octave(data-direction='increasing', data-labels='Sep 19,Sep 20,Sep 21,Sep 22,Sep 23', data-data='3,9,4,17,20')
+                .col-12.col-xl-3.text-right.order-1.order-xl-2.pr-4.pt-4
+                  .h6.mb-2.label-accent-light Usage
+                  .h4.mb-2 73.21%
+                  .h5.label-increase.d-flex.align-items-center.justify-content-end
+                    svg.icon.icon--triangle.mr-2
+                      use(xlink:href='#shape-triangle')
+                    span 5.23%
+          .row.align-items-start.align-items-lg-center.justify-content-between.pt-2
+            .col-4.col-lg-5.mt-4
+              .row.align-items-center.m-0
+                .col-12.col-xl-3.text-left.pl-4.pt-4
+                  .h6.mb-2.label-accent-light Winrate
+                  .h4.mb-2 43.21%
+                  .h5.label-decrease.d-flex.align-items-center
+                    svg.icon.icon--triangle.mr-2
+                      use(xlink:href='#shape-triangle')
+                    span 3.23%
+                .col-12.col-xl-9.mt-3.mt-xl-0
+                  .chart.chart-small.ct-chart.ct-octave(data-direction='decreasing', data-labels='Sep 19,Sep 20,Sep 21,Sep 22,Sep 23', data-data='22,3,13,21,2')
+            .col-4.col-lg-2.text-center.p-0.mt-4
+              div
+                img.icon.icon--card.large(src='/img/clash-royale/cards/three-musketeers.png', alt='')
+              .mt-2.mt-lg-4.pt-3 Three Musketeers
+            .col-4.col-lg-5.mt-4
+              .row.align-items-center.m-0
+                .col-12.col-xl-9.order-2.order-xl-1.mt-3.mt-xl-0
+                  .chart.chart-small.ct-chart.ct-octave(data-direction='increasing', data-labels='Sep 19,Sep 20,Sep 21,Sep 22,Sep 23', data-data='3,9,4,17,20')
+                .col-12.col-xl-3.text-right.order-1.order-xl-2.pr-4.pt-4
+                  .h6.mb-2.label-accent-light Usage
+                  .h4.mb-2 73.21%
+                  .h5.label-increase.d-flex.align-items-center.justify-content-end
+                    svg.icon.icon--triangle.mr-2
+                      use(xlink:href='#shape-triangle')
+                    span 5.23%
+      .row.align-items-center.justify-content-center
+        .col-12.col-lg-6.d-block.d-xl-none.mt-5
+          a.pill.pill--l.pill--btn.d-flex.align-items-center.justify-content-center(href='popular-cards.php') See all cards
+    // /POPULAR CARDS
+    footer.footer.mt-md-5.pt-5
+      +footer()
+
+    +scripts()
+

@@ -1,0 +1,36 @@
+
+.container
+  .row
+    .col
+      .alert.alert-clashcrown.alert-dismissible.fade.show(role='alert')
+          h4.alert-heading
+            | New Feature!
+          hr.mt-1.mb-2
+          p.mb-0
+            | We have added a new feature on your decks page where you can now find the best deck for you based off your card collection and levels in the current meta! 
+            strong
+              a(href='/players/' + profile.tag + '/decks#best-decks-for-me').nav-link-element
+                | Click here 
+            | to try it out yourself!
+          button.close(type='button' data-dismiss='alert' aria-label='Close')
+            span(aria-hidden='true')
+              | &times;
+  .row.justify-content-center
+    .col-12.col-sm-10.col-md-8.col-lg-6.text-center.mb-5
+      .text-center
+        .mb-3
+          - var clanBadge = `/img/clash-royale/badges/${badgeId}`
+          img.icon.icon--60(src=`${clanBadge}-medium.png`, srcset=`${clanBadge}-large.png 2x`, alt='Clan Badge')
+        .mb-1.d-flex.align-items-center.justify-content-center
+          if (profile.clan)
+            a.h3.player-clan.ml-3(href=`/clans/${profile.clan.tag}`) #{clanName}
+            svg.icon.icon--arrow-right.ml-0.ml-sm-2
+              use(xlink:href='#shape-arrow')
+        .mb-2.text-center
+          h1.d-inline-block
+            | #{playerName}
+            span.player-label.player-level.h6 #{profile.expLevel}
+        .text-center
+          .h5 ##{profile.tag}
+  include profile-tab-navigation
+  +profile-tab-navigation(profile.tag)

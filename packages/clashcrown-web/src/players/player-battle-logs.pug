@@ -1,0 +1,50 @@
+extends ../common/layout
+
+block content
+  body.profile-stats
+    +header-inner()
+    include ../../dist/wwwroot/svg/shapes.svg
+
+    // HERO SECTION
+    -var activePage = 'battles'
+    include player-header
+
+    // FILTERS
+    .container
+      .row.align-items-center.dashed.pt-5.pb-4.pb-sm-5
+        .col-7.col-sm-4.pr-0
+          .custom-dropdown.custom-dropdown--dark
+            button#filterStats.dropdown-toggle.d-flex.align-items-center.justify-content-between(type='button', data-toggle='dropdown', aria-haspopup='true', aria-expanded='false')
+              span.filter-label All
+              svg.icon.icon--arrow.ml-3
+                use(xlink:href='#shape-arrow')
+            .dropdown-menu(aria-labelledby='filterStats')
+              .dropdown-item(data-filter='all') All
+              .dropdown-item(data-filter='PvP') Ladder
+              .dropdown-item(data-filter='challenge') Challenge
+              .dropdown-item(data-filter='challenge2v2') 2v2 Challenge
+              .dropdown-item(data-filter='tournament') Tournament
+              .dropdown-item(data-filter='2v2') 2v2
+          span.api-response
+        .col-5.col-sm-8.d-flex.align-items-center.justify-content-end
+          include profile-refresh-button
+        .col-12.d-block.d-sm-none.text-center.pt-4
+          span.label-update updated #{refreshedAgo}
+
+    // BATTLES
+    include 1vs1-log-entry
+    include 2vs2-log-entry
+    .container.mb-5.pb-5#battle-logs
+      each log in battleLogs
+        if(log.team.length === 1)
+          +1vs1Log(log)
+        else
+          +2vs2Log(log)
+
+
+
+    // FOOTER
+    footer.footer.pt-lg-5.mt-lg-5
+      +footer()
+
+    +scripts()

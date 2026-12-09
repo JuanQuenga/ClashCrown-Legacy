@@ -1,0 +1,47 @@
+mixin navbar(searchEnabled = false)
+  button.navbar-toggler.hamburger(type='button')
+    span.hamburger-box
+      span.hamburger-inner
+  #navbarNavDropdown.collapse.navbar-collapse.justify-content-center.justify-content-lg-end
+    ul.navbar-nav
+      li.nav-item(class=activePage == 'cards' ? 'active' : '')
+        a.nav-link(href='/cards') Cards
+      li.nav-item(class=activePage === 'decks' ? 'active' : '')
+        a.nav-link(href='/decks/challenge') Deck Statistics
+      li.nav-item.dropdown.d-none.d-lg-block
+        a#navbarDropdown.nav-link.dropdown-toggle(href='#', data-toggle='dropdown', aria-haspopup='true', aria-expanded='false')
+          span Leaderboards
+          svg.icon.icon--arrow.accent
+            use(xlink:href='#shape-arrow')
+        .dropdown-menu.dropdown-menu-right(aria-labelledby='navbarDropdown')
+          a.dropdown-item(href='/leaderboards/level-one')
+            span Level 1 Players
+            svg.icon.icon--arrow
+              use(xlink:href='#shape-arrow')
+          a.dropdown-item(href='/leaderboards/challenge-cards')
+            span Challenge Players
+            svg.icon.icon--arrow
+              use(xlink:href='#shape-arrow')
+          a.dropdown-item(href='/leaderboards/players/global')
+            span Players
+            svg.icon.icon--arrow
+              use(xlink:href='#shape-arrow')
+          a.dropdown-item(href='/leaderboards/clans/global')
+            span Clans
+            svg.icon.icon--arrow
+              use(xlink:href='#shape-arrow')
+        li.d-lg-none.nav-item(class=activePage === 'levelOneTopPlayers' ? 'active' : '')
+          a.nav-link(href='/leaderboards/level-one') Top level 1 players
+        li.d-lg-none.nav-item(class=activePage === 'topChallengePlayers' ? 'active' : '')
+          a.nav-link(href='/leaderboards/challenge-cards') Top challenge players
+        li.d-lg-none.nav-item(class=activePage === 'topPlayers' ? 'active' : '')
+          a.nav-link(href='/leaderboards/players/global') Top players
+        li.d-lg-none.nav-item(class=activePage === 'topClans' ? 'active' : '')
+          a.nav-link(href='/leaderboards/clans/global') Top clans
+
+      //- Hidden on large (additional mobile nav items)
+      if (searchEnabled)
+        li.nav-item.d-none.d-lg-block
+          button.btn.search-button.search-button--dark.ml-2(type='button')
+            svg.icon.icon--search
+              use(xlink:href='#shape-search')

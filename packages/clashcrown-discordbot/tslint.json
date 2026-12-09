@@ -1,0 +1,15 @@
+{
+  "defaultSeverity": "error",
+  "extends": [
+      "tslint:recommended",
+      "tslint-microsoft-contrib"
+  ],
+  "jsRules": {},
+  "rules": {
+    "no-relative-imports": false,
+    "import-name": false,
+    "export-name": false,
+    "await-promise": [true, "Bluebird"]
+  },
+  "rulesDirectory": []
+}

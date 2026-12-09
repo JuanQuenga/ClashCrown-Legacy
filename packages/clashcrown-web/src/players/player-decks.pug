@@ -1,0 +1,104 @@
+extends ../common/layout
+
+block content
+  body.profile-stats
+    +header-inner()
+    include ../../dist/wwwroot/svg/shapes.svg
+
+    // HERO SECTION
+    -var activePage = 'decks'
+    include player-header
+
+    .container
+      .row
+        .col-12
+          ul.nav.nav-tabs(id='deck-tabs' role='tablist').nav-justified.mt-4.mb-4.deck-page-nav
+            li.nav-item
+              a.nav-link.active(id='recently-played-decks-tab' data-toggle='tab' href='#recently-played-decks' role='tab' aria-controls='recently-played-decks' aria-selected='true')
+                h4
+                  | Recently Played Decks
+            li.nav-item
+              a.nav-link(id='best-decks-for-me-tab' data-toggle='tab' href='#best-decks-for-me' role='tab' aria-controls='best-decks-for-me' aria-selected='false')
+                h4
+                  | Best Decks For Me
+
+      .tab-content(id='deck-tabs-content')
+        // RECENTLY PLAYED DECKS
+        .tab-pane.fade.show.active(id='recently-played-decks' role='tabpanel' aria-labelledby='recently-played-decks-tab')
+          // FILTERS
+          .container
+            .row.align-items-center.dashed.pb-2.pb-sm-4
+              .col-7.col-sm-4.pr-0
+                span.api-response
+              .col-5.col-sm-8.d-flex.align-items-center.justify-content-end
+                include profile-refresh-button
+              .col-12.d-block.d-sm-none.text-center.pt-4
+                span.label-update updated #{refreshedAgo}
+
+          // DECKS
+          .container
+            each deck in deckStats
+              .row.align-items-center.dashed.pt-5
+                .col-12.text-center.mb-4
+                  span.label-update.label-accent-light last played #{deck.lastPlayedAgo}
+                .col-6.col-lg-3.d-flex.justify-content-start.order-2.order-lg-1.pr-xl-5
+                  .pill.pill--l.d-flex.align-items-center.justify-content-start
+                    img.icon.icon--25.mr-3(src='/img/icons/elixir.png', alt='Elixir cost')
+                    .h4
+                      | #{deck.averageElixir} elixir
+                      span.d-block.h6.label-accent-light average cost
+                .col-12.col-lg-6.d-flex.justify-content-center.order-1.order-lg-3.order-lg-2.mb-4.mb-lg-0
+                  each card in deck.deck
+                    a(href=`/cards/${card.slug.en}`)
+                      - var cardBase = `/img/clash-royale/cards/${card.slug.en}`
+                      img.icon.icon--card.mr-2(src=`${cardBase}-small.png`, srcset=`${cardBase}-medium.png 2x, ${cardBase}-large.png 4x`, alt=card.name.en)
+
+                .col-6.col-lg-3.d-flex.justify-content-end.order-3.order-lg-2.order-lg-3.pl-xl-5
+                  a.pill.pill--l.pill--btn.d-flex.align-items-center.justify-content-start(href=deck.deckLink)
+                    img.icon.icon--25.mr-3(src='/img/icons/copy.png', alt='Copy Deck')
+                    .h4 Copy Deck
+                .col-12.order-4.mt-4
+                  .row.align-items-center.justify-content-center.m-0
+                    .col-12.d-flex.flex-wrap.justify-content-around.pl-0.pr-0.pb-0.pb-lg-4
+                      .d-flex.flex-column.align-items-center.ml-3.mr-3.mb-5.mb-lg-0
+                        .h4 #{deck.wins}
+                        .h6.label-decrease deck wins
+                      .d-none.d-lg-flex.dashed-right
+                      .d-flex.flex-column.align-items-center.ml-4.mr-4.mb-5.mb-lg-0
+                        .h4 #{deck.losses}
+                        .h6.label-decrease deck losses
+                      .d-none.d-lg-flex.dashed-right
+                      .d-flex.flex-column.align-items-center.ml-4.mr-4.mb-5.mb-lg-0
+                        .h4 #{deck.draws}
+                        .h6.label-decrease deck draws
+                      .d-none.d-lg-flex.dashed-right
+                      .d-flex.flex-column.align-items-center.ml-4.mr-4.mb-5.mb-lg-0
+                        .h4 #{deck.winRate}%
+                        .h6.label-decrease deck winrate
+                      .d-none.d-lg-flex.dashed-right
+                      .d-flex.flex-column.align-items-center.ml-4.mr-4.mb-5.mb-lg-0
+                        .h4 #{deck.threeCrownRate}%
+                        .h6.label-decrease threecrown rate
+        // FIND BEST DECKS
+        .tab-pane.fade(id='best-decks-for-me' role="tabpanel" aria-labelledby="best-decks-for-me-tab")
+          .row.align-items-center.justify-content-center
+            .col-12.text-center
+              h2.pb-2 Find The Best Decks For You!
+              span.label ClashCrown will analyze your card collection and find you the best decks for you in the current meta based off your card levels and overall collection.
+
+            .col-12.text-center.pb-4.pt-4
+              .form-check.form-check-inline.mr-4.pb-2
+                input#toggle_upgradeable.form-check-input.checkbox-filter(type='checkbox', value='upgradeable', checked)
+                label.form-check-label(for='toggle_upgradeable') Consider upgradeable cards
+              button.pill.pill--m.pill--btn.d-flex.align-items-center.find-best-deck.mx-auto(data-tag=profile.tag).search-button--dark
+                img.icon.icon--refresh.refresh-active.mr-3.d-none(src='/img/rolling.svg')
+                svg.icon.icon--search.refresh-waiting.mr-3
+                  use(xlink:href='#shape-search')
+                span Find The Best Decks For Me
+            .col-12.pt-3.text-center
+              span.get-cards-response
+
+
+    footer.footer.pt-lg-5.mt-lg-5
+      +footer()
+    +scripts()

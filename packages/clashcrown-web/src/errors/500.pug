@@ -1,0 +1,22 @@
+extends ../common/layout
+
+block content
+  body.profile-stats
+    +header-inner()
+    include ../../dist/wwwroot/svg/shapes.svg
+
+    .container
+      .row.justify-content-center
+        .col-12.col-sm-10.col-md-8.col-lg-6.text-center.mb-5
+          .text-center
+            .mb-3
+              img.icon(src=`/img/clash-royale/princess-confused-small.png`, alt='Confused Princess')
+              .mb-1
+                h1 500 - Server error
+              .text-center
+                .p Oops! Something went wrong during your request. An error message has been logged for the developers.
+
+    footer.footer.pt-lg-5.mt-lg-5
+      +footer()
+
+    +scripts()

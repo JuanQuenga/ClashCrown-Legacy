@@ -1,0 +1,10 @@
+{
+	"serverKey": "<server public key for client v3.377 - redacted>",
+	"consoleDateTimeFormat": "HH:MM:ss.l",
+	"contentHash": "ff136214f8ed404b8d2b4c8b5d2f69e7f57073e4",
+	"clientMajorVersion": 3,
+	"clientMinorVersion": 0,
+	"clientBuild": 377,
+	"keyVersion": 10,
+	"reconnectAfterSeconds": 15
+}

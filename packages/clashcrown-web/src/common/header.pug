@@ -1,0 +1,10 @@
+mixin header()
+  nav#siteHeader.navbar.fixed-top.navbar-expand-lg.header
+    .container.d-block
+      .row
+        .col-6.col-sm-3.d-flex.align-items-center.justify-content-start
+          a.navbar-brand(href='/')
+            img(src='/img/clashcrown.png', alt='Clash Royale')
+        .col-6.col-sm-9.d-flex.justify-content-end
+          include navbar
+          +navbar()

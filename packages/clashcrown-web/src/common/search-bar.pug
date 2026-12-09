@@ -1,0 +1,30 @@
+mixin search-bar()
+  .search-bar
+    .input-group
+      .custom-dropdown
+        button#searchConceptButton.dropdown-toggle.d-flex.align-items-center.justify-content-between(type='button', data-toggle='dropdown', aria-haspopup='true', aria-expanded='false')
+          span.filter-label Player Name
+          svg.icon.icon--arrow.accent
+            use(xlink:href='#shape-arrow')
+        .dropdown-menu.search-concept-dropdown(aria-labelledby='searchConceptButton')
+          .dropdown-item(data-filter='player-name') Player Name
+          .dropdown-item(data-filter='player-hashtag') Player Tag
+          .dropdown-item(data-filter='clan-name') Clan Name
+          .dropdown-item(data-filter='clan-hashtag') Clan Tag
+      input#searchParam.form-control(type='text', autocomplete='off', placeholder='Enter Name', aria-label='Search by tag or name')
+      input#searchConceptParam(name='search-param', value='player-name', type='hidden')
+      button.btn.search-button(type='button')
+        svg.icon.icon--search
+          use(xlink:href='#shape-search')
+      img.loading-spinner(src='/img/rolling.svg', alt='')
+      .dropdown.info-panel#infoPanelContainer
+        button#infoBtn.btn.info-button(type='button', aria-haspopup='true', aria-expanded='false')
+          svg.icon.icon--info
+            use(xlink:href='#shape-info')
+        #infoPanelDropdown.dropdown-menu.owl-carousel(aria-labelledby='infoBtn')
+          img.d-block.w-100(src='/img/step-1-light.jpg', alt='First step tutorial slide')
+          img.d-block.w-100(src='/img/step-2-light.jpg', alt='Second step tutorial slide')
+          img.d-block.w-100(src='/img/step-3-light.jpg', alt='Third step tutorial slide')
+    .search-results
+      .search-results-entries
+      .search-results-summary.p

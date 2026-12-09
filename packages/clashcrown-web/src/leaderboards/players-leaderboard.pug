@@ -1,0 +1,86 @@
+extends ../common/layout
+
+block content
+  -var activePage = 'topPlayers'
+  body.profile-stats
+    +header-inner()
+    include ../../dist/wwwroot/svg/shapes.svg
+
+    // HERO SECTION
+    .container.pt-0.pt-md-5
+      .row
+        .col-12.text-center
+          h1 Player Leaderboards
+          h5
+            if (selectedCountry.isCountry)
+              span.mr-2.flag-icon(class=`flag-icon-${selectedCountry.countryCode.toLowerCase()}`)
+            | #{selectedCountry.name}
+            p.note.pt-3 Leaderboard last updated #{updatedAgo}
+          ins.adsbygoogle(style='display:block', data-ad-client='ca-pub-2463498453018368', data-ad-slot='7969864603', data-ad-format='auto')
+    // /HERO SECTION
+    // FILTERS
+    .container
+      .row.align-items-center.justify-content-center.dashed.pt-3.pb-3
+        //.col-12.col-md-6.col-lg-4.mt-3.mt-md-5.mb-md-4
+          .custom-dropdown.custom-dropdown--dark.custom-dropdown--large
+            button#filterStats.dropdown-toggle.d-flex.align-items-center.justify-content-between(type='button', data-toggle='dropdown', aria-haspopup='true', aria-expanded='false')
+              span.filter-label Current season
+              svg.icon.icon--arrow.ml-3
+                use(xlink:href='#shape-arrow')
+            .dropdown-menu(aria-labelledby='filterStats')
+              .dropdown-item(data-filter='current-season') Current season
+              .dropdown-item(data-filter='all-time') All time
+        .col-12.col-md-6.col-lg-4.mt-3.mt-md-5.mb-md-4
+          .custom-dropdown.custom-dropdown--dark.custom-dropdown--large
+            button#filterStats.dropdown-toggle.d-flex.align-items-center.justify-content-between(type='button', data-toggle='dropdown', aria-haspopup='true', aria-expanded='false')
+              span.filter-label #{selectedCountry.name}
+              svg.icon.icon--arrow.ml-3
+                use(xlink:href='#shape-arrow')
+            .dropdown-menu.filter-location(aria-labelledby='filterStats', data-filter='players')
+              .dropdown-item(data-locationslug='global') Global
+              each country in countryList
+                .dropdown-item(data-locationslug=country.slug) #{country.name}
+
+    // /FILTERS
+    // PLAYERS
+    .container.label-accent-light
+      .row.align-items-center.dashed.pt-4.pb-4.d-none.d-lg-flex.h5
+        .col-2 Rank
+        .col-2 Trophies
+        .col-2 League
+        .col-3 Name
+        .col-3.pl-0 Clan
+
+      each player in leaderboard.items
+        .row.align-items-center.dashed.table-row.pt-4.pb-4.h4
+          .col-auto.col-md-2.order-1
+            div ##{player.rank}
+          .col-auto.col-md-2.order-3.order-lg-2
+            .d-flex.align-items-center.justify-content-end.justify-content-lg-start
+              - var tophyIcon = '/img/clash-royale/ui-icons/trophies'
+              img.icon.icon--30.mr-2.mr-md-3(src=`${tophyIcon}-small.png`, srcset=`${tophyIcon}-medium.png 2x, ${tophyIcon}-large.png 4x`, alt='Trophy icon')
+              div #{player.trophies}
+          .col-auto.col-md-2.order-4.order-lg-3.text-right.text-lg-left
+            - var arenaIcon = `/img/clash-royale/arenas/${player.arena.id}`
+            img.icon.icon--35(src=`${arenaIcon}-small.png`, srcset=`${arenaIcon}-medium.png 2x, ${arenaIcon}-large.png 4x`, alt='Arena badge')
+          .col.col-md-6.order-2.order-lg-4.pr-0.pr-lg-3
+            .row.align-items-center.m-0
+              .col-12.col-lg-6.p-0
+                a(href=`/players/${player.tag}`) #{player.name}
+              .col-12.col-lg-6.p-0
+                .d-flex.align-items-center
+                  -var clanName = player.clan ? player.clan.name : 'No clan'
+                  -var badgeId = player.clan ? player.clan.badgeId : '0'
+                  - var badgeIcon = `/img/clash-royale/badges/${badgeId}`
+                  img.icon.icon--30.mr-2.mr-md-3(src=`${badgeIcon}-small.png`, srcset=`${badgeIcon}-medium.png 2x, ${badgeIcon}-large.png 4x`, alt='Clan badge')
+                  if (player.clan)
+                    a(href=`/clans/${player.clan.tag}`) #{clanName}
+                  else
+                    | #{clanName}
+
+
+
+    footer.footer.pt-lg-5.mt-lg-5
+      +footer()
+
+    +scripts()

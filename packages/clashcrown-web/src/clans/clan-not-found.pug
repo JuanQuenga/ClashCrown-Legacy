@@ -1,0 +1,43 @@
+extends ../common/layout
+
+block content
+  body.profile-stats
+    +header-inner()
+    include ../../dist/wwwroot/svg/shapes.svg
+
+    .container
+      .row.justify-content-center
+        .col-12.col-sm-10.col-md-8.col-lg-6.text-center.mb-5
+          .text-center
+            .mb-3
+              img.icon.icon--380(src=`/img/skeletons.png`, alt='Skeletons')
+            if (reason === 'unknownProfile')
+              .mb-1
+                h1 Profile not found
+              .text-center
+                .h5 ##{hashtag}
+                .p This profile doesn't exist in our database yet. Click the refresh button below to get it added.
+              .d-flex.align-items-center.justify-content-center.pt-4
+                button.pill.pill--m.pill--btn.d-flex.align-items-center.refresh-profile(data-tag=hashtag, data-route='clans')
+                  img.icon.icon--refresh.refresh-active.mr-3.d-none(src='/img/rolling.svg')
+                  svg.icon.icon--refresh.refresh-waiting.mr-3
+                    use(xlink:href='#shape-refresh')
+                  span Refresh
+              .text-center.pt-3
+                span.api-response
+            else if (reason === 'invalidHashtag')
+              .mb-1
+                h1 Invalid hashtag provided
+              .text-center
+                .h5 ##{hashtag}
+                .p You provided an invalid hashtag, please recheck your tag. Hashtags can only contain these characters: [0, 2, 8, 9, P, Y, L, Q, G, R, J, C, U, V]
+            else
+              .mb-1
+                h1 Unknown error
+              .text-center
+                .h5 ##{hashtag}
+                .p There was an error fetching your requested profile but for the returned errorCode '#{reason}' there is no error description. Please reach out to the developers (via discord or email).
+
+    footer.footer.mt-md-5.pt-5
+      +footer()
+    +scripts()

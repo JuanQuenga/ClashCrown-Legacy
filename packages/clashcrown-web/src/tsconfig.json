@@ -1,0 +1,18 @@
+{
+    "compilerOptions": {
+        "module": "commonjs",
+        "target": "es2017",
+        "moduleResolution": "node",
+        "sourceMap": true,
+        "watch": true,
+        "outDir": "../dist",
+        "baseUrl": ".",
+        "typeRoots": [
+          "../node_modules/@types",
+          "types/*",
+          "microservices/api-server/typings/*"
+        ],
+        "noUnusedLocals": true,
+        "noUnusedParameters": true
+    }
+}

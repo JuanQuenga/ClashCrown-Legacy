@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "es5",
+    "module": "es6",
+    "lib": ["es6", "dom"],
+    "moduleResolution": "node",
+    "outDir": "../dist/wwwroot/js",
+    "sourceMap": true,
+    "baseUrl": ".",
+    "typeRoots": [
+      "../node_modules/@types",
+      "types/*"
+    ],
+    "emitDecoratorMetadata": false,
+    "removeComments": false,
+    "noImplicitAny": false
+  },
+  "exclude": [
+    "../node_modules",
+    "../src",
+  ]
+}

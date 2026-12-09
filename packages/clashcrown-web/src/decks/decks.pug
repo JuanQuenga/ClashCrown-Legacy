@@ -1,0 +1,142 @@
+extends ../common/layout
+
+block content
+  -var activePage = 'decks'
+  body.profile-stats
+    +header-inner()
+    include ../../dist/wwwroot/svg/shapes.svg
+    // HERO SECTION
+    .container.pt-0.pt-md-5
+      .row
+        .col-12.text-center
+          h1 Most popular decks
+          h4.note #{battleTypeLabel}
+          if (battleType === 'PvP')
+            h5.note #{arenaLabel}
+          ins.pt-3.adsbygoogle(style='display:block', data-ad-client='ca-pub-2463498453018368', data-ad-slot='7969864603', data-ad-format='auto')
+
+      // FILTERS
+      .container
+        .row.align-items-center.justify-content-center.dashed.pt-5.pb-md-0.pb-4.pb-md-5
+          .col-12.col-md-4.mt-3.mt-md-5
+            .custom-dropdown.custom-dropdown--dark.custom-dropdown--large
+              button#filterStats.dropdown-toggle.d-flex.align-items-center.justify-content-between(type='button', data-toggle='dropdown', aria-haspopup='true', aria-expanded='false')
+                span.filter-label #{battleTypeLabel}
+                svg.icon.icon--arrow.ml-3
+                  use(xlink:href='#shape-arrow')
+
+              .dropdown-menu(aria-labelledby='filterStats')
+                .dropdown-item(data-battletype='pvp') Arena
+                .dropdown-item(data-battletype='2v2') 2v2
+                .dropdown-item(data-battletype='tournament') Tournament
+                .dropdown-item(data-battletype='challenge') Challenge
+
+
+          if (battleType === 'PvP')
+            .col-12.col-md-4.mt-3.mt-md-5
+              .custom-dropdown.custom-dropdown--dark.custom-dropdown--large
+                button#filterStats.dropdown-toggle.d-flex.align-items-center.justify-content-between(type='button', data-toggle='dropdown', aria-haspopup='true', aria-expanded='false')
+                  span.filter-label #{arenaLabel}
+                  svg.icon.icon--arrow.ml-3
+                    use(xlink:href='#shape-arrow')
+                .dropdown-menu(aria-labelledby='filterStats')
+                  .dropdown-item(data-arena='all') All arenas
+                  .dropdown-item(data-arena='1') Arena 1
+                  .dropdown-item(data-arena='2') Arena 2
+                  .dropdown-item(data-arena='3') Arena 3
+                  .dropdown-item(data-arena='4') Arena 4
+                  .dropdown-item(data-arena='5') Arena 5
+                  .dropdown-item(data-arena='6') Arena 6
+                  .dropdown-item(data-arena='7') Arena 7
+                  .dropdown-item(data-arena='8') Arena 8
+                  .dropdown-item(data-arena='9') Arena 9
+                  .dropdown-item(data-arena='10') Arena 10
+                  .dropdown-item(data-arena='11') Arena 11
+                  .dropdown-item(data-arena='12') Arena 12+
+
+          if (battleType === 'challenge')
+            .col-12.col-md-4.mt-3.mt-md-5
+              .custom-dropdown.custom-dropdown--dark.custom-dropdown--large
+                button#filterStats.dropdown-toggle.d-flex.align-items-center.justify-content-between(type='button', data-toggle='dropdown', aria-haspopup='true', aria-expanded='false')
+                  span.filter-label #{challengeTypeLabel}
+                  svg.icon.icon--arrow.ml-3
+                    use(xlink:href='#shape-arrow')
+                .dropdown-menu(aria-labelledby='filterStats')
+                  .dropdown-item(data-challenge='grand') Grand challenge
+                  .dropdown-item(data-challenge='classic') Classic challenge
+                  .dropdown-item(data-challenge='reddit-decks') Reddit Decks challenge
+
+          .col-12.col-md-4.mt-3.mt-md-5
+            .custom-dropdown.custom-dropdown--dark.custom-dropdown--large
+              button#filterStats.dropdown-toggle.d-flex.align-items-center.justify-content-between(type='button', data-toggle='dropdown', aria-haspopup='true', aria-expanded='false')
+                span.filter-label Sort by popularity
+                svg.icon.icon--arrow.ml-3
+                  use(xlink:href='#shape-arrow')
+
+              .dropdown-menu(aria-labelledby='filterStats')
+                .dropdown-item(data-sort='popularity') Sort by popularity
+                .dropdown-item(data-sort='winrate') Sort by win %
+                .dropdown-item(data-sort='threecrownrate') Sort by threecrown %
+
+      // DECKS
+      .container.battle-log-container
+        if(popularDecks != null && popularDecks.length > 0)
+          each deck in popularDecks
+            .row.align-items-center.battle-log.dashed.pt-5(data-popularity=deck.totalGames, data-winrate=deck.winRatio, data-threecrownrate=deck.threeCrownRatio)
+              .col-6.col-lg-3.d-flex.justify-content-start.order-2.order-lg-1.pr-xl-5
+                .pill.pill--l.d-flex.align-items-center.justify-content-start
+                  img.icon.icon--25.mr-3(src='/img/icons/elixir.png', alt='Elixir cost')
+                  .h4
+                    | #{deck.averageElixir} elixir
+                    span.d-block.h6.label-accent-light average cost
+              .col-12.col-lg-6.d-flex.justify-content-center.order-1.order-lg-3.order-lg-2.mb-4.mb-lg-0
+                each card in deck.cardDetails
+                  a(href=`/cards/${card.slug.en}`)
+                    - var cardBase = `/img/clash-royale/cards/${card.slug.en}`
+                    img.icon.icon--card.mr-2(src=`${cardBase}-small.png`, srcset=`${cardBase}-medium.png 2x, ${cardBase}-large.png 4x`, alt=card.name.en)
+
+              .col-6.col-lg-3.d-flex.justify-content-end.order-3.order-lg-2.order-lg-3.pl-xl-5
+                a.pill.pill--l.pill--btn.d-flex.align-items-center.justify-content-start(href=deck.deckLink)
+                  img.icon.icon--25.mr-3(src='/img/icons/copy.png', alt='Copy Deck')
+                  .h4 Copy Deck
+
+              .col-12.order-4.mt-4
+                .row.align-items-center.justify-content-center.m-0
+                  if (deck.startDate != null && deck.endDate != null)
+                    .col-12.text-center.mb-4
+                      span.label-update.label-accent-light Recorded between #{deck.startDate} and #{deck.endDate}
+                  .col-12.d-flex.flex-wrap.justify-content-around.pl-0.pr-0.pb-0.pb-lg-4
+                    .d-flex.flex-column.align-items-center.ml-3.mr-3.mb-5.mb-lg-0
+                      .h4 #{deck.wins}
+                      .h6.label-accent-light deck wins
+
+                    .d-none.d-lg-flex.dashed-right
+                    .d-flex.flex-column.align-items-center.ml-4.mr-4.mb-5.mb-lg-0
+                      .h4 #{deck.losses}
+                      .h6.label-accent-light deck losses
+
+                    .d-none.d-lg-flex.dashed-right
+                    |
+                    .d-flex.flex-column.align-items-center.ml-4.mr-4.mb-5.mb-lg-0
+                      .h4 #{deck.draws}
+                      .h6.label-accent-light deck draws
+
+                    .d-none.d-lg-flex.dashed-right
+                    .d-flex.flex-column.align-items-center.ml-4.mr-4.mb-5.mb-lg-0
+                      .h4 #{deck.winRatio}%
+                      .h6.label-accent-light deck winrate
+
+                    .d-none.d-lg-flex.dashed-right
+                    .d-flex.flex-column.align-items-center.ml-4.mr-4.mb-5.mb-lg-0
+                      .h4 #{deck.threeCrownRatio}%
+                      .h6.label-accent-light threecrown rate
+        else
+          .row.align-items-center.pt-5
+            .col-12.text-center.mb-4 We haven't collected enough deck statistics for this combination yet.
+
+
+    // FOOTER
+    footer.footer.pt-lg-5.mt-lg-5
+      +footer()
+
+    +scripts()

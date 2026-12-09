@@ -1,0 +1,95 @@
+extends ../common/layout
+
+block content
+  -var activePage = 'topClans'
+  body.profile-stats
+    +header-inner()
+    include ../../dist/wwwroot/svg/shapes.svg
+
+    // HERO SECTION
+    .container.pt-0.pt-md-5
+      .row
+        .col-12.text-center
+          h1 Clan Leaderboards
+          h5
+            if (selectedCountry.isCountry)
+              span.mr-2.flag-icon(class=`flag-icon-${selectedCountry.countryCode.toLowerCase()}`)
+            | #{selectedCountry.name}
+            p.note.pt-3 Leaderboard last updated #{updatedAgo}
+          ins.adsbygoogle(style='display:block', data-ad-client='ca-pub-2463498453018368', data-ad-slot='7969864603', data-ad-format='auto')
+    // /HERO SECTION
+    // FILTERS
+    .container
+      .row.align-items-center.justify-content-center.dashed.pt-3.pb-3
+        //.col-12.col-md-6.col-lg-4.mt-3.mt-md-5.mb-md-4
+          .custom-dropdown.custom-dropdown--dark.custom-dropdown--large
+            button#filterStats.dropdown-toggle.d-flex.align-items-center.justify-content-between(type='button', data-toggle='dropdown', aria-haspopup='true', aria-expanded='false')
+              span.filter-label Current season
+              svg.icon.icon--arrow.ml-3
+                use(xlink:href='#shape-arrow')
+            .dropdown-menu(aria-labelledby='filterStats')
+              .dropdown-item(data-filter='current-season') Current season
+              .dropdown-item(data-filter='all-time') All time
+        .col-12.col-md-6.col-lg-4.mt-3.mt-md-5.mb-md-4
+          .custom-dropdown.custom-dropdown--dark.custom-dropdown--large
+            button#filterStats.dropdown-toggle.d-flex.align-items-center.justify-content-between(type='button', data-toggle='dropdown', aria-haspopup='true', aria-expanded='false')
+              span.filter-label #{selectedCountry.name}
+              svg.icon.icon--arrow.ml-3
+                use(xlink:href='#shape-arrow')
+            .dropdown-menu.filter-location(aria-labelledby='filterStats', data-filter='clans')
+              .dropdown-item(data-locationslug='global') Global
+              each country in countryList
+                .dropdown-item(data-locationslug=country.slug) #{country.name}
+
+    // /FILTERS
+    // PLAYERS
+    .container.label-accent-light
+      .row.align-items-center.dashed.pt-4.pb-4.d-none.d-lg-flex.h5
+        .col-1 Rank
+        .col-4 Clan
+        .col-2 Score
+        .col-2 Members
+        .col-3.pl-0 Region
+
+      each clan in leaderboard.items
+        .row.align-items-center.dashed.table-row.pt-4.pb-4.h4
+          //- Clan rank
+          .col-auto.col-lg-1.order-1
+            div ##{clan.rank}
+
+          //- Clan name
+          .col.col-lg-4.order-2
+            .d-flex.align-items-center
+              - var badgeIcon = `/img/clash-royale/badges/${clan.badgeId}`
+              img.icon.icon--30.mr-2.mr-md-3(src=`${badgeIcon}-small.png`, srcset=`${badgeIcon}-medium.png 2x, ${badgeIcon}-large.png 4x`, alt='Clan badge')
+              a(href=`/clans/${clan.tag}`) #{clan.name}
+
+          //- Clan Score
+          .col-auto.col-lg-2.order-3
+            .d-flex.align-items-center.justify-content-end.justify-content-lg-start
+              - var tophyIcon = '/img/clash-royale/ui-icons/trophies'
+              img.icon.icon--30.mr-2.mr-md-3(src=`${tophyIcon}-small.png`, srcset=`${tophyIcon}-medium.png 2x, ${tophyIcon}-large.png 4x`, alt='Trophy icon')
+              div #{clan.clanScore}
+
+          //- Clan members count
+          .col.col-lg-2.order-5.order-lg-4
+            .d-flex
+              div #{clan.members} / 50
+
+          //- Clan region
+          .col-auto.col-lg-3.order-6.order-lg-5
+            .d-flex.align-items-center.justify-content-end.justify-content-lg-start
+              div
+                if (clan.location.isCountry)
+                  span.mr-2.flag-icon(class=`flag-icon-${clan.location.countryCode.toLowerCase()}`)
+                | #{clan.location.name}
+
+          //- Row break
+          .col-12.order-4.d-block.d-lg-none.mb-3
+
+
+
+    footer.footer.pt-lg-5.mt-lg-5
+      +footer()
+
+    +scripts()

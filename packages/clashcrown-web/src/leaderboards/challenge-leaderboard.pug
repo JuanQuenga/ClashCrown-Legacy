@@ -1,0 +1,65 @@
+extends ../common/layout
+
+block content
+  -var activePage = 'topChallengePlayers'
+  body.profile-stats
+    +header-inner()
+    include ../../dist/wwwroot/svg/shapes.svg
+
+    // HERO SECTION
+    .container.pt-0.pt-md-5
+      .row
+        .col-12.text-center
+          h1 Top Challenge Players
+          h5 Global
+          p.note.pt-3 This is a global leaderboard of players ranked based on their won challenge cards. Please keep in mind that the rankings below are based on data that we've collected over time.
+          p.note Leaderboard last updated #{updatedAgo}
+        .col-12
+          ins.adsbygoogle(style='display:block', data-ad-client='ca-pub-2463498453018368', data-ad-slot='7969864603', data-ad-format='auto')
+    // /FILTERS
+    // PLAYERS
+    .container.label-accent-light.pt-5
+      .row.align-items-center.dashed.pt-4.pb-4.d-none.d-lg-flex.h5
+        .col-2 Rank
+        .col-2 Cards Won
+        .col-2.pl-0 Trophies
+        .col-3 Name
+        .col-3.pl-0 Clan
+
+      each player, index in leaderboard.players
+        .row.align-items-center.dashed.table-row.pt-4.pb-4.h4
+          .col-auto.col-md-2.order-1
+            div ##{index + 1}
+          .col-4.col-md-4.order-3.order-lg-2.pr-0.pr-lg-3
+            .row.align-items-center.m-0
+              .col-12.col-lg-6.p-0
+                .d-flex.align-items-center.justify-content-end.justify-content-lg-start
+                  - var cardsIcon = '/img/clash-royale/ui-icons/cards'
+                    img.icon.icon--30.mr-2.mr-md-3(src=`${cardsIcon}-small.png`, srcset=`${cardsIcon}-medium.png 2x, ${cardsIcon}-large.png 4x`, alt='Challenge cards')
+                    div #{player.challengeCardsWon}
+              .col-12.col-lg-6.p-0.text-right.text-lg-left
+                .d-flex.align-items-center.justify-content-end.justify-content-lg-start
+                  - var tophyIcon = '/img/clash-royale/ui-icons/trophies'
+                  img.icon.icon--30.mr-2.mr-md-3(src=`${tophyIcon}-small.png`, srcset=`${tophyIcon}-medium.png 2x, ${tophyIcon}-large.png 4x`, alt='Trophy icon')
+                  div #{player.trophies}
+          .col.col-md-6.order-2.order-lg-3.pr-0.pr-lg-3
+            .row.align-items-center.m-0
+              .col-12.col-lg-6.p-0
+                a(href=`/players/${player.tag}`) #{player.name}
+              .col-12.col-lg-6.p-0
+                .d-flex.align-items-center
+                  -var clanName = player.clan ? player.clan.name : 'No clan'
+                  -var badgeId = player.clan ? player.clan.badgeId : '0'
+                  - var badgeIcon = `/img/clash-royale/badges/${badgeId}`
+                  img.icon.icon--30.mr-2.mr-md-3(src=`${badgeIcon}-small.png`, srcset=`${badgeIcon}-medium.png 2x, ${badgeIcon}-large.png 4x`, alt='Clan badge')
+                  if (player.clan)
+                    a(href=`/clans/${player.clan.tag}`) #{clanName}
+                  else
+                    | #{clanName}
+
+
+
+    footer.footer.pt-lg-5.mt-lg-5
+      +footer()
+
+    +scripts()
